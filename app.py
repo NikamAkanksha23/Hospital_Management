@@ -6,7 +6,10 @@ from flask import Flask, Response, jsonify, render_template_string, request
 
 app = Flask(__name__)
 BASE = os.path.dirname(os.path.abspath(__file__))
-model = joblib.load(os.path.join(BASE, "randomforest.pkl"))
+MODEL_PATH = os.path.join(BASE, "randomforest.pkl")
+if not os.path.isfile(MODEL_PATH):
+    raise SystemExit(f"randomforest.pkl not found. Files next to app.py: {os.listdir(BASE)}")
+model = joblib.load(MODEL_PATH)
 
 # Assumed alphabetical label encoding. Check these against your training notebook.
 CHOICES = {
